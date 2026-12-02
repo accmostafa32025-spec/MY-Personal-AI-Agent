@@ -91,8 +91,17 @@ async function callGemini(env: Env, prompt: string): Promise<string> {
     }),
   });
   if (!response.ok) throw new Error(`GEMINI_UPSTREAM_${response.status}`);
-  const data = await response.json() as { output_text?: string };
-  const text = data.output_text?.trim();
+  const data = await response.json() as {
+    output_text?: string;
+    steps?: Array<{ type?: string; content?: Array<{ type?: string; text?: string }> }>;
+  };
+  // The REST API returns the Interaction steps; output_text is an SDK convenience field.
+  const text = (data.output_text || data.steps
+    ?.filter((step) => step.type === "model_output")
+    .flatMap((step) => step.content || [])
+    .filter((item) => item.type === "text")
+    .map((item) => item.text || "")
+    .join("\\n") || "").trim();
   if (!text) throw new Error("EMPTY_MODEL_RESPONSE");
   return text;
 }
