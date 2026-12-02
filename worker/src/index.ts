@@ -101,7 +101,7 @@ async function callGemini(env: Env, prompt: string): Promise<string> {
     .flatMap((step) => step.content || [])
     .filter((item) => item.type === "text")
     .map((item) => item.text || "")
-    .join("\\n") || "").trim();
+    .join("\n") || "").trim();
   if (!text) throw new Error("EMPTY_MODEL_RESPONSE");
   return text;
 }
