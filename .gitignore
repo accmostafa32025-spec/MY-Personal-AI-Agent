@@ -1,0 +1,9 @@
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+*.iml
+
+# Cloudflare local secrets
+.dev.vars*
+.env*
