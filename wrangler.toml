@@ -1,0 +1,12 @@
+name = "my-personal-ai-agent-api"
+main = "worker/src/index.ts"
+compatibility_date = "2026-12-02"
+
+[vars]
+OPENAI_MODEL = "gpt-6.2-astra"
+GEMINI_MODEL = "gemini-3.8-flash"
+
+# Configure these encrypted secrets in the Cloudflare dashboard or with Wrangler:
+# APP_ACCESS_TOKEN
+# OPENAI_API_KEY
+# GEMINI_API_KEY
