@@ -1,4 +1,4 @@
-name = "my-personal-ai-agent-api"
+name = "my-personal-ai-agent"
 main = "worker/src/index.ts"
 compatibility_date = "2026-12-02"
 
